@@ -119,7 +119,7 @@ export default function App() {
   }
 
   const resumeProps = profile.resumeUrl
-    ? { href: profile.resumeUrl, download: true }
+    ? { href: profile.resumeUrl, download: profile.resumeFilename || "Ritesh-Kumar-Resume.pdf" }
     : { type: "button", onClick: handleResumeClick };
 
   const ResumeTag = profile.resumeUrl ? "a" : "button";

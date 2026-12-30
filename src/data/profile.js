@@ -19,8 +19,9 @@ export const profile = {
   linkedinHandle: "Rite9717",
   linkedinUrl: "https://www.linkedin.com/in/Rite9717",
 
-  // Place your phone-number-free PDF at public/resume.pdf and set this to "/resume.pdf"
-  resumeUrl: null,
+  // Resume PDF served from public/resume.pdf
+  resumeUrl: "/resume.pdf",
+  resumeFilename: "Ritesh-Kumar-Resume.pdf",
 
   // Formspree (e.g. "https://formspree.io/f/xxxxxxx") or Web3Forms endpoint.
   // When null, the contact form validates input and opens a prefilled mailto: handoff.
