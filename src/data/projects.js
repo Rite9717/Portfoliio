@@ -1,12 +1,8 @@
 /**
  * Single source of truth for all project cards and case studies.
- * Populated directly from Ritesh Kumar's resume.
  *
- * Note: "Sentinal Platform" on the resume was normalized to "Sentinel Platform"
- * per the build plan checklist. If "Sentinal" is intentional, update it here
- * along with your repo and resume.
- *
- * Add exact demoUrl, videoUrl, and per-repo repoUrl values when ready.
+ * Note: The repo URL is `Sentinal-As-Microservice`; the displayed title is
+ * normalized to "Sentinel Platform" per the build plan checklist.
  */
 export const projects = [
   {
@@ -33,10 +29,9 @@ export const projects = [
     ],
     diagramKey: "fasalmitra",
 
-    // Plug in exact URLs when deployed
-    demoUrl: null,
+    demoUrl: "https://fasalmitra-ai-t778.onrender.com/",
     videoUrl: null,
-    repoUrl: null,
+    repoUrl: "https://github.com/Rite9717/FASALMITRA-AI",
 
     caseStudy: {
       problem:
@@ -80,10 +75,9 @@ export const projects = [
     ],
     diagramKey: "syntra",
 
-    // Plug in exact URLs when deployed
     demoUrl: null,
     videoUrl: null,
-    repoUrl: null,
+    repoUrl: "https://github.com/Rite9717/SYNTRA",
 
     caseStudy: {
       problem:
@@ -125,10 +119,9 @@ export const projects = [
     ],
     diagramKey: "sentinel",
 
-    // Plug in exact URLs when deployed
     demoUrl: null,
     videoUrl: null,
-    repoUrl: null,
+    repoUrl: "https://github.com/Rite9717/Sentinal-As-Microservice",
 
     caseStudy: {
       problem:
@@ -144,6 +137,48 @@ export const projects = [
       },
       result:
         "Connected real-time instance health checks, automated state transitions, and 20+ telemetry REST APIs into a single incident workflow that turns detected anomalies into structured root-cause diagnostics and remediation steps.",
+    },
+  },
+  {
+    id: "moviedex",
+    order: 4,
+    title: "MovieDex",
+    subtitle: "Movie Discovery Dashboard & Adaptive HLS Cinema Player",
+    tagline:
+      "TMDB-powered movie discovery hub with multi-page catalog browsing, rich detail views, a saved watchlist, and an adaptive HLS (.m3u8) streaming studio.",
+    summary:
+      "Combines Discover, Popular, Top Rated, and Upcoming feeds with instant search, genre filters, sorting, grid/list toggle, theme switching, financial/ROI detail pages, and a dedicated adaptive HLS player supporting custom .m3u8 streams.",
+    accent: "cream",
+    badge: "Frontend + Streaming",
+    highlightMetric: "TMDB Catalog · Adaptive HLS (.m3u8) · Live",
+    tags: [
+      "TMDB API",
+      "HLS (.m3u8)",
+      "Watchlist",
+      "Search & Filters",
+      "Dark / Light Mode",
+      "Cloudflare Pages",
+    ],
+    diagramKey: "moviedex",
+
+    demoUrl: "https://moviedex-gh.pages.dev/",
+    videoUrl: null,
+    repoUrl: "https://github.com/Rite9717/MovieDex",
+
+    caseStudy: {
+      problem:
+        "Movie discovery apps often scatter ratings, trailers, box-office context, and streaming playback across separate tools—making browsing and tracking titles clunky.",
+      built: [
+        "Built multi-route catalog browsing (Discover, Popular, Top Rated, Upcoming) powered by TMDB data with live search (/ shortcut), genre filters, sorting, grid/list toggle, pagination, and summary metrics.",
+        "Added dedicated movie detail pages displaying trailers, cast, studios, similar recommendations, IMDb/share links, and budget vs. revenue ROI breakdowns.",
+        "Implemented a persistent Watchlist view, dark/light theme switching, and a dedicated Adaptive HLS (.m3u8) player supporting built-in and custom stream URLs.",
+      ],
+      hardDecision: {
+        title: "Separating catalog discovery routes from the dedicated HLS streaming studio",
+        why: "Keeping browsing fast across paginated TMDB feeds while isolating video playback in its own /movie/watch studio lets users switch streams or load custom .m3u8 manifests without bloating catalog views.",
+      },
+      result:
+        "Shipped live on Cloudflare Pages with responsive dark/light themes, multi-page TMDB catalog filtering, stateful watchlist tracking, rich movie metadata views, and working adaptive HLS playback.",
     },
   },
 ];

@@ -9,6 +9,7 @@ import {
   Briefcase,
   CheckCircle2,
   Download,
+  ExternalLink,
   Github,
   GraduationCap,
   Linkedin,
@@ -53,6 +54,7 @@ const cardHeaderColors = {
   lime: "bg-lime",
   lilac: "bg-lilac",
   mint: "bg-mint",
+  cream: "bg-lime-soft",
 };
 
 const skillCardColors = {
@@ -479,7 +481,7 @@ export default function App() {
                     Selected Work
                   </p>
                   <h2 className="text-3xl font-bold text-ink sm:text-4xl">
-                    Three projects, documented properly
+                    Four projects, documented properly
                   </h2>
                 </div>
                 <p className="max-w-sm text-sm leading-relaxed text-ink-soft">
@@ -494,7 +496,7 @@ export default function App() {
               initial={reduce ? false : "hidden"}
               whileInView="visible"
               viewport={VIEWPORT}
-              className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-7"
+              className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8"
             >
               {projects.map((project) => (
                 <motion.article
@@ -555,16 +557,31 @@ export default function App() {
                       )}
                     </div>
 
-                    <div className="mt-5 flex items-center justify-between gap-3 border-t-2 border-ink pt-4">
-                      <motion.button
-                        type="button"
-                        onClick={() => setSelectedProject(project)}
-                        whileTap={reduce ? undefined : { scale: 0.96 }}
-                        className="nb-btn inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-lilac px-3.5 py-2 text-sm font-bold text-ink"
-                      >
-                        Read case study
-                        <ArrowUpRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                      </motion.button>
+                    <div className="mt-5 flex flex-wrap items-center justify-between gap-2.5 border-t-2 border-ink pt-4">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <motion.button
+                          type="button"
+                          onClick={() => setSelectedProject(project)}
+                          whileTap={reduce ? undefined : { scale: 0.96 }}
+                          className="nb-btn inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-lilac px-3.5 py-2 text-sm font-bold text-ink"
+                        >
+                          Read case study
+                          <ArrowUpRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        </motion.button>
+
+                        {project.demoUrl && (
+                          <motion.a
+                            href={project.demoUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            whileTap={reduce ? undefined : { scale: 0.96 }}
+                            className="nb-btn inline-flex items-center gap-1.5 rounded-xl bg-lime px-3 py-2 text-sm font-bold text-ink"
+                          >
+                            Live demo
+                            <ExternalLink className="h-3.5 w-3.5" />
+                          </motion.a>
+                        )}
+                      </div>
 
                       <motion.a
                         href={project.repoUrl || profile.githubUrl}
@@ -582,7 +599,7 @@ export default function App() {
                             ? "View repository"
                             : `GitHub (@${profile.githubHandle})`
                         }
-                        className="nb-btn inline-flex h-9 w-9 items-center justify-center rounded-xl bg-cream text-ink"
+                        className="nb-btn inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-cream text-ink"
                       >
                         <Github className="h-4 w-4" />
                       </motion.a>
