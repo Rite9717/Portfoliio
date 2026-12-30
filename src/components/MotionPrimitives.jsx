@@ -6,6 +6,30 @@ import {
   useSpring,
   useTransform,
 } from "motion/react";
+import { SPRING, VIEWPORT } from "../lib/motion";
+
+/**
+ * GPU-accelerated reading progress bar pinned under the sticky header.
+ */
+export function ScrollProgressBar() {
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 32,
+    restDelta: 0.001,
+  });
+
+  if (reduce) return null;
+
+  return (
+    <motion.div
+      aria-hidden="true"
+      style={{ scaleX }}
+      className="pointer-events-none h-[3px] origin-left bg-lilac"
+    />
+  );
+}
 
 /**
  * Scroll-linked spring parallax wrapper for the hero avatar area.
@@ -19,7 +43,7 @@ export function HeroParallax({ children }) {
     target: ref,
     offset: ["start start", "end start"],
   });
-  const smooth = useSpring(scrollYProgress, { stiffness: 120, damping: 20 });
+  const smooth = useSpring(scrollYProgress, SPRING.parallax);
   const y = useTransform(smooth, [0, 1], [0, -80]);
 
   return (
@@ -30,24 +54,46 @@ export function HeroParallax({ children }) {
 }
 
 /**
- * One-shot spring reveal for project cards.
- * Keeps body text still per the build plan.
+ * Subtle decorative parallax layer for the hero paper grid backdrop.
  */
-export function Reveal({ children, delay = 0 }) {
+export function HeroBackdropParallax({ children }) {
+  const ref = useRef(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start start", "end start"],
+  });
+  const smooth = useSpring(scrollYProgress, SPRING.parallax);
+  const y = useTransform(smooth, [0, 1], [0, 48]);
+
+  return (
+    <div ref={ref} className="relative overflow-hidden">
+      <motion.div
+        aria-hidden="true"
+        style={{ y: reduce ? 0 : y }}
+        className="hero-grid-bg pointer-events-none absolute -inset-y-12 inset-x-0"
+      />
+      <div className="relative">{children}</div>
+    </div>
+  );
+}
+
+/**
+ * One-shot spring reveal for sections/cards on scroll.
+ */
+export function Reveal({ children, delay = 0, className = "h-full" }) {
   const reduce = useReducedMotion();
 
   return (
     <motion.div
-      initial={reduce ? false : { opacity: 0, y: 40 }}
+      initial={reduce ? false : { opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
+      viewport={VIEWPORT}
       transition={{
-        type: "spring",
-        stiffness: 120,
-        damping: 18,
+        ...SPRING.gentle,
         delay: reduce ? 0 : delay,
       }}
-      className="h-full"
+      className={className}
     >
       {children}
     </motion.div>

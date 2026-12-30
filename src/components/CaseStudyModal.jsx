@@ -1,7 +1,8 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ExternalLink, Github, PlayCircle, X } from "lucide-react";
 import { profile } from "../data/profile";
+import { EASE, SPRING, fadeInUp, staggerContainer } from "../lib/motion";
 import ProjectDiagram from "./ProjectDiagram";
 
 const accentBgMap = {
@@ -12,18 +13,31 @@ const accentBgMap = {
 
 export default function CaseStudyModal({ project, onClose }) {
   const reduce = useReducedMotion();
+  const closeBtnRef = useRef(null);
+  const lastFocusedRef = useRef(null);
 
   useEffect(() => {
     if (!project) return;
+    lastFocusedRef.current = document.activeElement;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const focusTimer = window.setTimeout(() => {
+      closeBtnRef.current?.focus();
+    }, 30);
+
     const onKeyDown = (e) => {
       if (e.key === "Escape") onClose();
     };
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKeyDown);
+
     return () => {
+      window.clearTimeout(focusTimer);
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKeyDown);
+      if (lastFocusedRef.current && typeof lastFocusedRef.current.focus === "function") {
+        lastFocusedRef.current.focus();
+      }
     };
   }, [project, onClose]);
 
@@ -37,15 +51,24 @@ export default function CaseStudyModal({ project, onClose }) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: reduce ? 0 : 0.16 }}
+          transition={{ duration: reduce ? 0 : 0.2, ease: EASE.standard }}
           className="fixed inset-0 z-50 flex items-center justify-center bg-ink/60 p-3 backdrop-blur-[2px] sm:p-6"
           onClick={onClose}
         >
           <motion.div
-            initial={reduce ? false : { opacity: 0, y: 24, scale: 0.98 }}
+            initial={reduce ? false : { opacity: 0, y: 28, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={reduce ? undefined : { opacity: 0, y: 16, scale: 0.98 }}
-            transition={{ type: "spring", stiffness: 260, damping: 24 }}
+            exit={
+              reduce
+                ? undefined
+                : {
+                    opacity: 0,
+                    y: 16,
+                    scale: 0.97,
+                    transition: { duration: 0.16, ease: EASE.exit },
+                  }
+            }
+            transition={SPRING.modal}
             className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border-[2.5px] border-ink bg-cream shadow-[8px_8px_0_#111111]"
             onClick={(e) => e.stopPropagation()}
           >
@@ -77,73 +100,92 @@ export default function CaseStudyModal({ project, onClose }) {
                 )}
               </div>
 
-              <button
+              <motion.button
+                ref={closeBtnRef}
                 type="button"
                 onClick={onClose}
+                whileTap={reduce ? undefined : { scale: 0.92 }}
                 aria-label="Close case study"
                 className="nb-btn inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl bg-cream text-ink"
               >
                 <X className="h-5 w-5" />
-              </button>
+              </motion.button>
             </div>
 
-            {/* Body */}
-            <div className="space-y-6 p-5 sm:p-7">
-              <p className="text-base font-medium leading-relaxed text-ink sm:text-lg">
+            {/* Body with subtle staggered section reveal */}
+            <motion.div
+              variants={staggerContainer(0.06, 0.04)}
+              initial={reduce ? false : "hidden"}
+              animate="visible"
+              className="space-y-6 p-5 sm:p-7"
+            >
+              <motion.p
+                variants={fadeInUp}
+                className="text-base font-medium leading-relaxed text-ink sm:text-lg"
+              >
                 {project.tagline}
-              </p>
+              </motion.p>
 
               {/* Action links */}
-              <div className="flex flex-wrap gap-2.5">
+              <motion.div variants={fadeInUp} className="flex flex-wrap gap-2.5">
                 {project.demoUrl && (
-                  <a
+                  <motion.a
                     href={project.demoUrl}
                     target="_blank"
                     rel="noreferrer"
+                    whileTap={reduce ? undefined : { scale: 0.96 }}
                     className="nb-btn inline-flex items-center gap-2 rounded-xl bg-lilac px-4 py-2 text-sm font-bold text-ink"
                   >
                     <ExternalLink className="h-4 w-4" />
                     Live demo
-                  </a>
+                  </motion.a>
                 )}
 
                 {project.videoUrl && (
-                  <a
+                  <motion.a
                     href={project.videoUrl}
                     target="_blank"
                     rel="noreferrer"
+                    whileTap={reduce ? undefined : { scale: 0.96 }}
                     className="nb-btn inline-flex items-center gap-2 rounded-xl bg-lime px-4 py-2 text-sm font-bold text-ink"
                   >
                     <PlayCircle className="h-4 w-4" />
                     Watch video
-                  </a>
+                  </motion.a>
                 )}
 
-                <a
+                <motion.a
                   href={project.repoUrl || profile.githubUrl}
                   target="_blank"
                   rel="noreferrer"
+                  whileTap={reduce ? undefined : { scale: 0.96 }}
                   className="nb-btn inline-flex items-center gap-2 rounded-xl bg-paper px-4 py-2 text-sm font-bold text-ink"
                 >
                   <Github className="h-4 w-4" />
                   {project.repoUrl
                     ? "GitHub repo"
                     : `GitHub (@${profile.githubHandle})`}
-                </a>
-              </div>
+                </motion.a>
+              </motion.div>
 
               {/* 1. The Problem */}
-              <section className="rounded-xl border-2 border-ink bg-paper p-4 sm:p-5">
+              <motion.section
+                variants={fadeInUp}
+                className="rounded-xl border-2 border-ink bg-paper p-4 sm:p-5"
+              >
                 <h3 className="mb-2 font-mono text-xs font-bold uppercase tracking-wider text-ink-muted">
                   01 / The Problem
                 </h3>
                 <p className="text-sm leading-relaxed text-ink-soft sm:text-base">
                   {project.caseStudy.problem}
                 </p>
-              </section>
+              </motion.section>
 
               {/* 2. What I Built */}
-              <section className="rounded-xl border-2 border-ink bg-paper p-4 sm:p-5">
+              <motion.section
+                variants={fadeInUp}
+                className="rounded-xl border-2 border-ink bg-paper p-4 sm:p-5"
+              >
                 <h3 className="mb-3 font-mono text-xs font-bold uppercase tracking-wider text-ink-muted">
                   02 / What I Built
                 </h3>
@@ -168,20 +210,23 @@ export default function CaseStudyModal({ project, onClose }) {
                     </span>
                   ))}
                 </div>
-              </section>
+              </motion.section>
 
               {/* 3. Architecture Diagram */}
-              <section>
+              <motion.section variants={fadeInUp}>
                 <h3 className="mb-2 font-mono text-xs font-bold uppercase tracking-wider text-ink-muted">
                   03 / Architecture Diagram
                 </h3>
                 <div className="overflow-hidden rounded-xl border-2 border-ink shadow-[4px_4px_0_#111111]">
                   <ProjectDiagram diagramKey={project.diagramKey} />
                 </div>
-              </section>
+              </motion.section>
 
               {/* 4. One Hard Decision & Why */}
-              <section className="rounded-xl border-2 border-ink bg-lilac-soft p-4 sm:p-5">
+              <motion.section
+                variants={fadeInUp}
+                className="rounded-xl border-2 border-ink bg-lilac-soft p-4 sm:p-5"
+              >
                 <h3 className="mb-2 font-mono text-xs font-bold uppercase tracking-wider text-ink">
                   04 / One Hard Decision &amp; Why
                 </h3>
@@ -191,29 +236,36 @@ export default function CaseStudyModal({ project, onClose }) {
                 <p className="text-sm leading-relaxed text-ink-soft sm:text-base">
                   {project.caseStudy.hardDecision.why}
                 </p>
-              </section>
+              </motion.section>
 
               {/* 5. The Result */}
-              <section className="rounded-xl border-2 border-ink bg-lime-soft p-4 sm:p-5">
+              <motion.section
+                variants={fadeInUp}
+                className="rounded-xl border-2 border-ink bg-lime-soft p-4 sm:p-5"
+              >
                 <h3 className="mb-2 font-mono text-xs font-bold uppercase tracking-wider text-ink">
                   05 / The Result
                 </h3>
                 <p className="text-sm leading-relaxed text-ink sm:text-base">
                   {project.caseStudy.result}
                 </p>
-              </section>
+              </motion.section>
 
               {/* Footer */}
-              <div className="flex flex-wrap items-center justify-end gap-3 border-t-2 border-ink pt-4">
-                <button
+              <motion.div
+                variants={fadeInUp}
+                className="flex flex-wrap items-center justify-end gap-3 border-t-2 border-ink pt-4"
+              >
+                <motion.button
                   type="button"
                   onClick={onClose}
+                  whileTap={reduce ? undefined : { scale: 0.96 }}
                   className="nb-btn cursor-pointer rounded-xl bg-ink px-4 py-2 text-sm font-bold text-cream hover:bg-ink/90"
                 >
                   Back to projects
-                </button>
-              </div>
-            </div>
+                </motion.button>
+              </motion.div>
+            </motion.div>
           </motion.div>
         </motion.div>
       )}

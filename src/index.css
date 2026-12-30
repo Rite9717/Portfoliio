@@ -21,6 +21,12 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
+:root {
+  --dur-fast: 160ms;
+  --dur-med: 240ms;
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -78,12 +84,17 @@
 .nb-btn {
   border: 2px solid #111111;
   box-shadow: 3px 3px 0 #111111;
-  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+  transition:
+    transform var(--dur-fast) var(--ease-standard),
+    box-shadow var(--dur-fast) var(--ease-standard),
+    background-color var(--dur-fast) var(--ease-standard);
 }
 
-.nb-btn:hover {
-  transform: translate(-1.5px, -1.5px);
-  box-shadow: 5px 5px 0 #111111;
+@media (hover: hover) {
+  .nb-btn:hover {
+    transform: translate(-1.5px, -1.5px);
+    box-shadow: 5px 5px 0 #111111;
+  }
 }
 
 .nb-btn:active {
@@ -91,16 +102,47 @@
   box-shadow: 1px 1px 0 #111111;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+/* GPU-accelerated nav link underline (transform: scaleX instead of width) */
+.nav-link {
+  position: relative;
+  display: inline-block;
+  padding-block: 0.2rem;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.5px;
+  background-color: #111111;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 200ms var(--ease-standard);
+}
+
+@media (hover: hover) {
+  .nav-link:hover::after {
+    transform: scaleX(1);
   }
-  .nb-btn {
-    transition: none;
-  }
-  .nb-btn:hover,
-  .nb-btn:active {
-    transform: none;
+}
+
+.nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Skill chip micro-hover (GPU transform only) */
+.skill-chip {
+  transition:
+    transform var(--dur-fast) var(--ease-standard),
+    background-color var(--dur-fast) var(--ease-standard);
+}
+
+@media (hover: hover) {
+  .skill-chip:hover {
+    transform: translateY(-2px);
+    background-color: #e7f48c;
   }
 }
 
@@ -110,6 +152,21 @@
     linear-gradient(to right, rgba(17, 17, 17, 0.045) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(17, 17, 17, 0.045) 1px, transparent 1px);
   background-size: 36px 36px;
+}
+
+/* Subtle continuous scroll indicator bounce (disabled under reduced-motion) */
+@keyframes scroll-nudge {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+.scroll-nudge {
+  animation: scroll-nudge 2.2s var(--ease-standard) infinite;
 }
 
 /* Motion avatar pointer parallax — plain CSS per build plan */
@@ -149,14 +206,6 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .float {
-    transform: none;
-    transition: none;
-    animation: none;
-  }
-}
-
 /* Highlight box (Krinova-style tilted lime word) */
 .highlight-box {
   display: inline-block;
@@ -165,4 +214,30 @@
   padding: 0.02em 0.26em 0.08em;
   transform: rotate(-1.5deg);
   box-shadow: 4px 4px 0 #111111;
+}
+
+/* WCAG 2.3.3 — respect prefers-reduced-motion globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .nb-btn:hover,
+  .nb-btn:active,
+  .skill-chip:hover {
+    transform: none;
+  }
+  .float {
+    transform: none;
+    animation: none;
+  }
+  .scroll-nudge {
+    animation: none;
+  }
 }

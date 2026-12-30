@@ -1,3 +1,5 @@
+import { motion, useReducedMotion } from "motion/react";
+import { DURATION, EASE } from "../lib/motion";
 import { HeroParallax } from "./MotionPrimitives";
 
 function move(e) {
@@ -40,9 +42,16 @@ function StarburstIcon() {
 }
 
 export default function HeroAvatar() {
+  const reduce = useReducedMotion();
+
   return (
     <HeroParallax>
-      <div className="mx-auto w-full max-w-[390px] px-4 py-6 sm:px-6 sm:py-8">
+      <motion.div
+        initial={reduce ? false : { opacity: 0, y: 20, scale: 0.97 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: DURATION.slow, ease: EASE.standard, delay: 0.12 }}
+        className="mx-auto w-full max-w-[390px] px-4 py-6 sm:px-6 sm:py-8"
+      >
         <div
           className="hero-art group select-none"
           onPointerMove={move}
@@ -55,12 +64,14 @@ export default function HeroAvatar() {
           />
 
           {/* Main portrait card — face stays completely still */}
-          <div className="relative overflow-hidden rounded-[28px] border-[2.5px] border-ink bg-sand shadow-[0_0_0_0_transparent]">
+          <div className="relative overflow-hidden rounded-[28px] border-[2.5px] border-ink bg-sand">
             <img
               src="/avatar.jpg"
               alt="Illustrated portrait of Ritesh Kumar"
               width="1024"
               height="1024"
+              fetchPriority="high"
+              decoding="async"
               className="aspect-[4/4.2] w-full object-cover object-top"
               draggable="false"
             />
@@ -102,7 +113,7 @@ export default function HeroAvatar() {
             AI
           </span>
         </div>
-      </div>
+      </motion.div>
     </HeroParallax>
   );
 }
