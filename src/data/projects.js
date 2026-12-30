@@ -1,8 +1,7 @@
 /**
  * Single source of truth for all project cards and case studies.
  *
- * Note: The repo URL is `Sentinal-As-Microservice`; the displayed title is
- * normalized to "Sentinel Platform" per the build plan checklist.
+ * All project titles and diagrams are verified against their live apps and repos.
  */
 export const projects = [
   {
@@ -96,26 +95,26 @@ export const projects = [
     },
   },
   {
-    id: "sentinel",
+    id: "sentinal",
     order: 3,
-    title: "Sentinel Platform",
-    subtitle: "Agentic AI-Based Cloud Monitoring & Incident Management System",
+    title: "Sentinal",
+    subtitle: "Microservice Cloud Monitoring, Incident & Safe AWS Remediation Platform",
     tagline:
-      "Distributed Spring Boot monitoring with real-time health checks, anomaly pipelines, and FastAPI + SambaNova LLM root-cause diagnostics.",
+      "Eight-service architecture (6 Java 21 / Spring Boot 3.5 services, FastAPI Advisory, React 19 Operator Console) behind an API Gateway with approval-gated AWS SSM remediation.",
     summary:
-      "Tracks instance health and automated state transitions across 20+ REST APIs with MetricSnapshot/MetricAnomaly telemetry pipelines, triggering a FastAPI + SambaNova LLM service for automated root-cause diagnostics and remediation steps.",
+      "Routes all operator traffic through a WebFlux API Gateway into isolated auth, instance, monitoring, incident, remediation, and FastAPI AI services. Three consecutive Prometheus failures trigger an incident and remediation task gated by operator approval, a kill switch, immutable audit logs, and post-action verification.",
     accent: "mint",
-    badge: "Reliability + AI",
-    highlightMetric: "20+ REST APIs · Prometheus · SambaNova LLM",
+    badge: "Microservices + AWS",
+    highlightMetric: "6 Spring Services · FastAPI · AWS STS/SSM · 5 MySQL DBs",
     tags: [
-      "Java",
-      "Spring Boot",
-      "Python",
+      "Java 21",
+      "Spring Boot 3.5",
+      "Spring Cloud Gateway",
       "FastAPI",
-      "MySQL",
+      "MySQL 8.4",
+      "AWS SSM / SQS",
       "Prometheus",
-      "LLMs",
-      "Git",
+      "React 19",
     ],
     diagramKey: "sentinel",
 
@@ -125,18 +124,18 @@ export const projects = [
 
     caseStudy: {
       problem:
-        "Health-check alerts tell on-call engineers that an instance changed state, not why. Stitching together raw telemetry snapshots and anomalies under pressure slows down incident triage and remediation.",
+        "Monitoring tools that automatically run shell fixes from an LLM are risky in production, while manual alerting forces operators to juggle instance checks, failure snapshots, IAM checks, and post-restart verification across disconnected tools.",
       built: [
-        "Built a distributed Spring Boot monitoring system with real-time instance health checks and automated incident state transitions.",
-        "Implemented MetricSnapshot and MetricAnomaly telemetry pipelines and 20+ REST APIs backed by MySQL and Prometheus.",
-        "Developed a FastAPI + SambaNova LLM service that generates automated root-cause diagnostics and actionable remediation steps.",
+        "Split the platform into 8 services behind api-gateway (:8080, Spring Cloud Gateway WebFlux) with JWT validation, X-Correlation-ID propagation, and external blocking of /api/*/internal/** — exposing only the gateway and React 19 Operator Console (:3000).",
+        "Built 5 domain Spring Boot services backed by 5 isolated MySQL 8.4 Flyway schemas: auth (:8081), instance (:8082, EC2/IAM/policy allowlists), monitoring (:8083, 15s Prometheus polling & WebSocket), incident (:8084, beforeEvidence snapshots), and remediation (:8085, approval gate + append-only remediation_step audit triggers).",
+        "Added Python FastAPI Sentinal Advisory (:8000) with deterministic planning and optional OpenAI gpt-4o-mini summary rewrites (off by default), plus AWS STS/SSM execution for RESTART_SYSTEMD_SERVICE, HTTP or transactional Outbox → SQS (+DLQ / LocalStack) dispatch, Prometheus scraping, and optional OpenTelemetry tracing.",
       ],
       hardDecision: {
-        title: "Running deterministic anomaly pipelines before invoking the SambaNova LLM",
-        why: "Calling an LLM on every raw metric snapshot adds latency, cost, and noise. Gating diagnostics behind structured MetricSnapshot/MetricAnomaly state transitions ensures reliable alerting even without the LLM and gives the model cleaner incident context.",
+        title: "Keeping AI advisory strictly allowlisted and remediation deterministically gated",
+        why: "Instead of letting an LLM invent shell commands or target hosts, monitoring requires 3 consecutive failed checks before firing, remediation enforces WAITING_APPROVAL + REMEDIATION_EXECUTION_ENABLED kill switch + 1 active task per instance/runbook, AWS SSM executes only allowlisted RESTART_SYSTEMD_SERVICE steps, and a scheduler verifies 3 consecutive healthy checks within 300 seconds.",
       },
       result:
-        "Connected real-time instance health checks, automated state transitions, and 20+ telemetry REST APIs into a single incident workflow that turns detected anomalies into structured root-cause diagnostics and remediation steps.",
+        "Delivered a fault-isolated microservice platform with strict service boundaries, 5 isolated MySQL schemas, immutable MySQL audit triggers, safe approval-gated AWS SSM remediation with 15s stabilization and 3x healthy-check verification, and optional SQS/LocalStack and OpenTelemetry overlays.",
     },
   },
   {

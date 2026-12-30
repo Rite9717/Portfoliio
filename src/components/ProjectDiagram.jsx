@@ -269,7 +269,7 @@ export default function ProjectDiagram({ diagramKey, compact = false }) {
       preserveAspectRatio="xMidYMid slice"
       className={heightClass}
       role="img"
-      aria-label="Sentinel Platform architecture: Spring Boot real-time health checks and automated state transitions feed MetricSnapshot and MetricAnomaly telemetry across 20+ REST APIs with MySQL and Prometheus, triggering a FastAPI + SambaNova LLM service for root-cause diagnostics and remediation."
+      aria-label="Sentinal microservice architecture: React Operator Console talks exclusively to API Gateway (:8080) with JWT and correlation ID, routing to auth (:8081), instance (:8082), monitoring (:8083), incident (:8084), remediation (:8085), and Python FastAPI ai-service (:8000). After 3 failed Prometheus health checks, monitoring dispatches to incident and remediation (via HTTP or Outbox/SQS). Remediation requires approval and a kill switch before executing deterministic AWS STS/SSM restarts and verifying 3 healthy checks, backed by 5 isolated MySQL 8.4 schemas and Prometheus scraping."
     >
       <defs>
         <marker
@@ -277,8 +277,8 @@ export default function ProjectDiagram({ diagramKey, compact = false }) {
           viewBox="0 0 10 10"
           refX="8"
           refY="5"
-          markerWidth="6"
-          markerHeight="6"
+          markerWidth="5.5"
+          markerHeight="5.5"
           orient="auto-start-reverse"
         >
           <path d="M0 1L10 5L0 9z" fill="#111111" />
@@ -294,40 +294,128 @@ export default function ProjectDiagram({ diagramKey, compact = false }) {
         <line x1="450" y1="0" x2="450" y2="260" />
       </g>
 
-      {/* Spring Boot Monitor */}
+      {/* Left Column: Ingress */}
       <g>
-        <rect x="24" y="76" width="140" height="108" rx="10" fill="#111111" />
-        <rect x="20" y="72" width="140" height="108" rx="10" fill="#FFFFFF" stroke="#111111" strokeWidth="2.5" />
-        <text x="90" y="99" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="10" fontWeight="700" fill="#111111">SPRING BOOT</text>
-        <text x="90" y="122" textAnchor="middle" fontFamily="Space Grotesk, sans-serif" fontSize="12.5" fontWeight="700" fill="#111111">Health Checks</text>
-        <text x="90" y="142" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontSize="10.5" fill="#555550">Automated state</text>
-        <text x="90" y="158" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontSize="10.5" fill="#555550">transitions · MySQL</text>
+        <rect x="20" y="34" width="110" height="58" rx="9" fill="#111111" />
+        <rect x="17" y="31" width="110" height="58" rx="9" fill="#FFFFFF" stroke="#111111" strokeWidth="2.2" />
+        <text x="72" y="54" textAnchor="middle" fontFamily="Space Grotesk, sans-serif" fontSize="11.5" fontWeight="700" fill="#111111">Operator UI</text>
+        <text x="72" y="69" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="8.8" fill="#555550">React 19 :3000</text>
+        <text x="72" y="81" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontSize="8.5" fill="#555550">JWT in memory</text>
       </g>
 
-      <line x1="160" y1="126" x2="196" y2="126" stroke="#111111" strokeWidth="2.5" markerEnd="url(#arrow-se)" />
+      <line x1="72" y1="89" x2="72" y2="112" stroke="#111111" strokeWidth="2.2" markerEnd="url(#arrow-se)" />
 
-      {/* Telemetry & Anomaly Pipeline */}
       <g>
-        <rect x="206" y="64" width="166" height="132" rx="12" fill="#111111" />
-        <rect x="202" y="60" width="166" height="132" rx="12" fill="#E7F48C" stroke="#111111" strokeWidth="2.5" />
-        <text x="285" y="88" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="10" fontWeight="700" fill="#111111">20+ REST APIS</text>
-        <rect x="216" y="100" width="138" height="34" rx="6" fill="#FFFFFF" stroke="#111111" strokeWidth="2" />
-        <text x="285" y="121" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="10.5" fontWeight="700" fill="#111111">MetricSnapshot</text>
-        <rect x="216" y="142" width="138" height="34" rx="6" fill="#B9F5C9" stroke="#111111" strokeWidth="2" />
-        <text x="285" y="163" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="10.5" fontWeight="700" fill="#111111">MetricAnomaly</text>
+        <rect x="20" y="118" width="110" height="84" rx="9" fill="#111111" />
+        <rect x="17" y="115" width="110" height="84" rx="9" fill="#E7F48C" stroke="#111111" strokeWidth="2.2" />
+        <text x="72" y="138" textAnchor="middle" fontFamily="Space Grotesk, sans-serif" fontSize="11.5" fontWeight="700" fill="#111111">API Gateway</text>
+        <text x="72" y="153" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="8.8" fontWeight="700" fill="#111111">WebFlux :8080</text>
+        <text x="72" y="168" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontSize="8.5" fill="#2F2E2B">JWT + X-Corr-ID</text>
+        <text x="72" y="180" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontSize="8.5" fill="#2F2E2B">Blocks /internal/**</text>
+        <text x="72" y="192" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="7.8" fill="#44433E">Static routes</text>
       </g>
 
-      <line x1="368" y1="126" x2="404" y2="126" stroke="#111111" strokeWidth="2.5" markerEnd="url(#arrow-se)" />
+      {/* Gateway -> Services container */}
+      <line x1="127" y1="156" x2="148" y2="156" stroke="#111111" strokeWidth="2.2" markerEnd="url(#arrow-se)" />
 
-      {/* FastAPI + SambaNova LLM */}
+      {/* Center Container: 5 Spring Services + FastAPI AI */}
+      <rect x="155" y="20" width="290" height="178" rx="12" fill="rgba(255,255,255,0.68)" stroke="#111111" strokeWidth="2" strokeDasharray="5 4" />
+      <text x="167" y="36" fontFamily="JetBrains Mono, monospace" fontSize="8.5" fontWeight="700" fill="#111111">SPRING BOOT 3.5 (JAVA 21) + FASTAPI</text>
+
+      {/* Row 1: auth, instance, monitoring */}
       <g>
-        <rect x="414" y="64" width="164" height="132" rx="12" fill="#111111" />
-        <rect x="410" y="60" width="164" height="132" rx="12" fill="#C4A1FF" stroke="#111111" strokeWidth="2.5" />
-        <text x="492" y="89" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="10" fontWeight="700" fill="#111111">FASTAPI + LLM</text>
-        <text x="492" y="114" textAnchor="middle" fontFamily="Space Grotesk, sans-serif" fontSize="13" fontWeight="700" fill="#111111">SambaNova AI</text>
-        <text x="492" y="138" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontSize="10.5" fill="#221933">Root-cause diagnostics</text>
-        <text x="492" y="155" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontSize="10.5" fill="#221933">&amp; remediation steps</text>
-        <text x="492" y="175" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="9.5" fill="#221933">Prometheus metrics</text>
+        <rect x="167" y="48" width="82" height="52" rx="7" fill="#111111" />
+        <rect x="165" y="46" width="82" height="52" rx="7" fill="#FFFFFF" stroke="#111111" strokeWidth="2" />
+        <text x="206" y="65" textAnchor="middle" fontFamily="Space Grotesk, sans-serif" fontSize="10.5" fontWeight="700" fill="#111111">auth</text>
+        <text x="206" y="79" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="8" fill="#555550">:8081 · JWT</text>
+        <text x="206" y="90" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontSize="7.8" fill="#555550">OAuth2 / HS256</text>
+      </g>
+
+      <g>
+        <rect x="259" y="48" width="82" height="52" rx="7" fill="#111111" />
+        <rect x="257" y="46" width="82" height="52" rx="7" fill="#FFFFFF" stroke="#111111" strokeWidth="2" />
+        <text x="298" y="65" textAnchor="middle" fontFamily="Space Grotesk, sans-serif" fontSize="10.5" fontWeight="700" fill="#111111">instance</text>
+        <text x="298" y="79" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="8" fill="#555550">:8082 · EC2</text>
+        <text x="298" y="90" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontSize="7.8" fill="#555550">Policy / Allowlist</text>
+      </g>
+
+      <g>
+        <rect x="351" y="48" width="82" height="52" rx="7" fill="#111111" />
+        <rect x="349" y="46" width="82" height="52" rx="7" fill="#E7F48C" stroke="#111111" strokeWidth="2" />
+        <text x="390" y="65" textAnchor="middle" fontFamily="Space Grotesk, sans-serif" fontSize="10.5" fontWeight="700" fill="#111111">monitoring</text>
+        <text x="390" y="79" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="8" fill="#2F2E2B">:8083 · WS</text>
+        <text x="390" y="90" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontSize="7.8" fill="#2F2E2B">3x fail → fire</text>
+      </g>
+
+      {/* Arrows Row 1 -> Row 2 (monitoring -> incident & remediation) */}
+      <path d="M372 98 L372 112 L206 112 L206 121" fill="none" stroke="#111111" strokeWidth="1.8" markerEnd="url(#arrow-se)" />
+      <path d="M390 98 L390 112 L298 112 L298 121" fill="none" stroke="#111111" strokeWidth="1.8" markerEnd="url(#arrow-se)" />
+
+      {/* Row 2: incident, remediation, ai-service */}
+      <g>
+        <rect x="167" y="128" width="82" height="56" rx="7" fill="#111111" />
+        <rect x="165" y="126" width="82" height="56" rx="7" fill="#FFFFFF" stroke="#111111" strokeWidth="2" />
+        <text x="206" y="145" textAnchor="middle" fontFamily="Space Grotesk, sans-serif" fontSize="10.5" fontWeight="700" fill="#111111">incident</text>
+        <text x="206" y="159" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="8" fill="#555550">:8084 · WS</text>
+        <text x="206" y="172" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontSize="7.7" fill="#555550">beforeEvidence</text>
+      </g>
+
+      <g>
+        <rect x="259" y="128" width="82" height="56" rx="7" fill="#111111" />
+        <rect x="257" y="126" width="82" height="56" rx="7" fill="#C4A1FF" stroke="#111111" strokeWidth="2" />
+        <text x="298" y="145" textAnchor="middle" fontFamily="Space Grotesk, sans-serif" fontSize="10.5" fontWeight="700" fill="#111111">remediation</text>
+        <text x="298" y="159" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="8" fill="#221933">:8085 · Gate</text>
+        <text x="298" y="172" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontSize="7.7" fill="#221933">Approval + Audit</text>
+      </g>
+
+      <g>
+        <rect x="351" y="128" width="82" height="56" rx="7" fill="#111111" />
+        <rect x="349" y="126" width="82" height="56" rx="7" fill="#B9F5C9" stroke="#111111" strokeWidth="2" />
+        <text x="390" y="145" textAnchor="middle" fontFamily="Space Grotesk, sans-serif" fontSize="10.5" fontWeight="700" fill="#111111">ai-service</text>
+        <text x="390" y="159" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="8" fill="#1F3B27">FastAPI :8000</text>
+        <text x="390" y="172" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontSize="7.6" fill="#1F3B27">Advisor / 4o-mini</text>
+      </g>
+
+      {/* remediation <-> ai-service */}
+      <line x1="340" y1="154" x2="348" y2="154" stroke="#111111" strokeWidth="1.6" markerEnd="url(#arrow-se)" />
+
+      {/* incident -> remediation link */}
+      <line x1="247" y1="154" x2="255" y2="154" stroke="#111111" strokeWidth="1.6" markerEnd="url(#arrow-se)" />
+
+      {/* Right Column: AWS Execution & Dispatch */}
+      <line x1="445" y1="154" x2="466" y2="154" stroke="#111111" strokeWidth="2.2" markerEnd="url(#arrow-se)" />
+      <line x1="445" y1="72" x2="466" y2="72" stroke="#111111" strokeWidth="2.2" markerEnd="url(#arrow-se)" />
+
+      <g>
+        <rect x="473" y="34" width="110" height="66" rx="9" fill="#111111" />
+        <rect x="470" y="31" width="110" height="66" rx="9" fill="#FFFFFF" stroke="#111111" strokeWidth="2.2" />
+        <text x="525" y="53" textAnchor="middle" fontFamily="Space Grotesk, sans-serif" fontSize="11" fontWeight="700" fill="#111111">Prometheus</text>
+        <text x="525" y="68" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="8.3" fill="#555550">v3.5 · 15s scrape</text>
+        <text x="525" y="81" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontSize="8" fill="#555550">/actuator/prom</text>
+        <text x="525" y="91" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontSize="7.6" fill="#666">Optional OTel</text>
+      </g>
+
+      <g>
+        <rect x="473" y="118" width="110" height="80" rx="9" fill="#111111" />
+        <rect x="470" y="115" width="110" height="80" rx="9" fill="#E7F48C" stroke="#111111" strokeWidth="2.2" />
+        <text x="525" y="137" textAnchor="middle" fontFamily="Space Grotesk, sans-serif" fontSize="11" fontWeight="700" fill="#111111">AWS STS / SSM</text>
+        <text x="525" y="152" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="8" fontWeight="700" fill="#111111">RESTART_SYSTEMD</text>
+        <text x="525" y="166" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontSize="8" fill="#2F2E2B">Kill-switch gated</text>
+        <text x="525" y="179" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontSize="8" fill="#2F2E2B">Verify 3x healthy</text>
+        <text x="525" y="190" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="7.6" fill="#44433E">300s timeout</text>
+      </g>
+
+      {/* Bottom Data Bar: MySQL 8.4 + Outbox/SQS */}
+      <g>
+        <rect x="20" y="213" width="268" height="32" rx="7" fill="#111111" />
+        <rect x="17" y="211" width="268" height="32" rx="7" fill="#FFFFFF" stroke="#111111" strokeWidth="2" />
+        <text x="151" y="231" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="9.2" fontWeight="700" fill="#111111">MySQL 8.4 · 5 isolated Flyway schemas</text>
+      </g>
+
+      <g>
+        <rect x="302" y="213" width="281" height="32" rx="7" fill="#111111" />
+        <rect x="299" y="211" width="281" height="32" rx="7" fill="#C4A1FF" stroke="#111111" strokeWidth="2" />
+        <text x="439" y="231" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="9.2" fontWeight="700" fill="#111111">HTTP or Outbox → SQS (+DLQ) / LocalStack</text>
       </g>
     </svg>
   );
