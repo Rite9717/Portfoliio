@@ -14,7 +14,7 @@ export default function ProjectDiagram({ diagramKey, compact = false }) {
         preserveAspectRatio="xMidYMid slice"
         className={heightClass}
         role="img"
-        aria-label="FasalMitra AI pipeline: 37,571+ AGMARKNET records with daily OGD sync and Open-Meteo weather feed a 49-feature ML price pipeline (1.84 Rs/kg MAE, 79.34% coverage) and Random Forest spoilage guard, serving Mandi Ranking and a multilingual Lyzr + LiveKit WebRTC voice assistant."
+        aria-label="FasalMitra AI architecture: AGMARKNET/OGD 37,510+ rows in Parquet and live 4-day Open-Meteo weather feed a FastAPI backend running a 49-feature gated forecast pipeline (baseline_only at 1.8447 Rs/kg MAE, 79.34% coverage), a 10-feature Random Forest ripening classifier over NHB rules, and a deterministic net-of-fee optimiser. Outputs serve an 8-page React 19 UI in English, Kannada, and Hindi (with JSON decision storage) and a Lyzr + LiveKit WebRTC voice and chat agent, verified by 14 pytest and 3 Node test suites."
       >
         <defs>
           <marker
@@ -22,8 +22,8 @@ export default function ProjectDiagram({ diagramKey, compact = false }) {
             viewBox="0 0 10 10"
             refX="8"
             refY="5"
-            markerWidth="6"
-            markerHeight="6"
+            markerWidth="5.5"
+            markerHeight="5.5"
             orient="auto-start-reverse"
           >
             <path d="M0 1L10 5L0 9z" fill="#111111" />
@@ -39,54 +39,84 @@ export default function ProjectDiagram({ diagramKey, compact = false }) {
           <line x1="450" y1="0" x2="450" y2="260" />
         </g>
 
-        {/* Data Sources */}
+        {/* Left Sources */}
         <g>
-          <rect x="24" y="48" width="136" height="72" rx="10" fill="#111111" />
-          <rect x="20" y="44" width="136" height="72" rx="10" fill="#FFFFFF" stroke="#111111" strokeWidth="2.5" />
-          <text x="88" y="69" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="10.5" fontWeight="700" fill="#111111">AGMARKNET + OGD</text>
-          <text x="88" y="88" textAnchor="middle" fontFamily="Space Grotesk, sans-serif" fontSize="12.5" fontWeight="700" fill="#111111">37,571+ records</text>
-          <text x="88" y="105" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontSize="10" fill="#555550">Daily sync · Parquet</text>
-        </g>
-        <g>
-          <rect x="24" y="148" width="136" height="64" rx="10" fill="#111111" />
-          <rect x="20" y="144" width="136" height="64" rx="10" fill="#FFFFFF" stroke="#111111" strokeWidth="2.5" />
-          <text x="88" y="170" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="10.5" fontWeight="700" fill="#111111">OPEN-METEO API</text>
-          <text x="88" y="191" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontSize="10.5" fill="#555550">Live weather feeds</text>
-        </g>
-
-        <line x1="156" y1="80" x2="196" y2="108" stroke="#111111" strokeWidth="2.5" markerEnd="url(#arrow-fm)" />
-        <line x1="156" y1="176" x2="196" y2="150" stroke="#111111" strokeWidth="2.5" markerEnd="url(#arrow-fm)" />
-
-        {/* ML Engine */}
-        <g>
-          <rect x="204" y="54" width="166" height="152" rx="12" fill="#111111" />
-          <rect x="200" y="50" width="166" height="152" rx="12" fill="#E7F48C" stroke="#111111" strokeWidth="2.5" />
-          <text x="283" y="76" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="10.5" fontWeight="700" fill="#111111">FASTAPI + ML CORE</text>
-          <rect x="214" y="88" width="138" height="44" rx="6" fill="#C4A1FF" stroke="#111111" strokeWidth="2" />
-          <text x="283" y="106" textAnchor="middle" fontFamily="Space Grotesk, sans-serif" fontSize="11.5" fontWeight="700" fill="#111111">49-Feature Price ML</text>
-          <text x="283" y="122" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="9.5" fontWeight="700" fill="#111111">1.84 Rs/kg · 79.34% cov</text>
-          <rect x="214" y="142" width="138" height="44" rx="6" fill="#FFFFFF" stroke="#111111" strokeWidth="2" />
-          <text x="283" y="160" textAnchor="middle" fontFamily="Space Grotesk, sans-serif" fontSize="11.5" fontWeight="700" fill="#111111">RF Spoilage Guard</text>
-          <text x="283" y="176" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontSize="10" fill="#555550">Net-of-fee ranking</text>
-        </g>
-
-        <line x1="366" y1="100" x2="408" y2="76" stroke="#111111" strokeWidth="2.5" markerEnd="url(#arrow-fm)" />
-        <line x1="366" y1="152" x2="408" y2="178" stroke="#111111" strokeWidth="2.5" markerEnd="url(#arrow-fm)" />
-
-        {/* Outputs */}
-        <g>
-          <rect x="418" y="46" width="160" height="68" rx="10" fill="#111111" />
-          <rect x="414" y="42" width="160" height="68" rx="10" fill="#FFFFFF" stroke="#111111" strokeWidth="2.5" />
-          <text x="494" y="70" textAnchor="middle" fontFamily="Space Grotesk, sans-serif" fontSize="12.5" fontWeight="700" fill="#111111">Mandi Ranking UI</text>
-          <text x="494" y="90" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontSize="10.5" fill="#555550">Fees &amp; transport deducted</text>
+          <rect x="20" y="34" width="132" height="72" rx="9" fill="#111111" />
+          <rect x="17" y="31" width="132" height="72" rx="9" fill="#FFFFFF" stroke="#111111" strokeWidth="2.2" />
+          <text x="83" y="54" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="9.3" fontWeight="700" fill="#111111">OGD / AGMARKNET</text>
+          <text x="83" y="72" textAnchor="middle" fontFamily="Space Grotesk, sans-serif" fontSize="11.5" fontWeight="700" fill="#111111">37,510+ rows</text>
+          <text x="83" y="86" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontSize="8.5" fill="#555550">2002–2026 · Parquet</text>
+          <text x="83" y="97" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="7.6" fill="#666">Startup API sync</text>
         </g>
 
         <g>
-          <rect x="418" y="148" width="160" height="72" rx="10" fill="#111111" />
-          <rect x="414" y="144" width="160" height="72" rx="10" fill="#B9F5C9" stroke="#111111" strokeWidth="2.5" />
-          <text x="494" y="172" textAnchor="middle" fontFamily="Space Grotesk, sans-serif" fontSize="12.5" fontWeight="700" fill="#111111">Lyzr + LiveKit AI</text>
-          <text x="494" y="191" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="9.5" fill="#1F3B27">Multilingual WebRTC</text>
-          <text x="494" y="206" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontSize="9.5" fill="#1F3B27">57+ automated tests</text>
+          <rect x="20" y="124" width="132" height="68" rx="9" fill="#111111" />
+          <rect x="17" y="121" width="132" height="68" rx="9" fill="#FFFFFF" stroke="#111111" strokeWidth="2.2" />
+          <text x="83" y="145" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="9.3" fontWeight="700" fill="#111111">OPEN-METEO API</text>
+          <text x="83" y="164" textAnchor="middle" fontFamily="Space Grotesk, sans-serif" fontSize="11" fontWeight="700" fill="#111111">Live 4d Weather</text>
+          <text x="83" y="179" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontSize="8.3" fill="#555550">30m cache + fallback</text>
+        </g>
+
+        <line x1="149" y1="67" x2="174" y2="85" stroke="#111111" strokeWidth="2" markerEnd="url(#arrow-fm)" />
+        <line x1="149" y1="155" x2="174" y2="138" stroke="#111111" strokeWidth="2" markerEnd="url(#arrow-fm)" />
+
+        {/* Center FastAPI Core */}
+        <rect x="180" y="20" width="238" height="178" rx="12" fill="rgba(255,255,255,0.72)" stroke="#111111" strokeWidth="2" strokeDasharray="5 4" />
+        <text x="193" y="36" fontFamily="JetBrains Mono, monospace" fontSize="8.5" fontWeight="700" fill="#111111">FASTAPI (PY 3.13) · NO SQL DB</text>
+
+        <g>
+          <rect x="193" y="45" width="214" height="42" rx="7" fill="#111111" />
+          <rect x="191" y="43" width="214" height="42" rx="7" fill="#C4A1FF" stroke="#111111" strokeWidth="2" />
+          <text x="298" y="61" textAnchor="middle" fontFamily="Space Grotesk, sans-serif" fontSize="10.5" fontWeight="700" fill="#111111">49-Feature Gate (baseline_only)</text>
+          <text x="298" y="75" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="8" fill="#221933">HGBR 1.8451 vs Base 1.8447 MAE</text>
+        </g>
+
+        <g>
+          <rect x="193" y="96" width="214" height="42" rx="7" fill="#111111" />
+          <rect x="191" y="94" width="214" height="42" rx="7" fill="#E7F48C" stroke="#111111" strokeWidth="2" />
+          <text x="298" y="112" textAnchor="middle" fontFamily="Space Grotesk, sans-serif" fontSize="10.5" fontWeight="700" fill="#111111">RF Ripening + NHB Rules</text>
+          <text x="298" y="126" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="8" fill="#2F2E2B">10-feat weather surrogate · 3 classes</text>
+        </g>
+
+        <g>
+          <rect x="193" y="147" width="214" height="42" rx="7" fill="#111111" />
+          <rect x="191" y="145" width="214" height="42" rx="7" fill="#FFFFFF" stroke="#111111" strokeWidth="2" />
+          <text x="298" y="163" textAnchor="middle" fontFamily="Space Grotesk, sans-serif" fontSize="10.5" fontWeight="700" fill="#111111">Net-of-Fee Optimiser</text>
+          <text x="298" y="177" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontSize="8.3" fill="#555550">Freshness tags · never assumes ₹0</text>
+        </g>
+
+        <line x1="418" y1="82" x2="443" y2="68" stroke="#111111" strokeWidth="2" markerEnd="url(#arrow-fm)" />
+        <line x1="418" y1="142" x2="443" y2="156" stroke="#111111" strokeWidth="2" markerEnd="url(#arrow-fm)" />
+
+        {/* Right Outputs */}
+        <g>
+          <rect x="451" y="34" width="132" height="72" rx="9" fill="#111111" />
+          <rect x="448" y="31" width="132" height="72" rx="9" fill="#FFFFFF" stroke="#111111" strokeWidth="2.2" />
+          <text x="514" y="54" textAnchor="middle" fontFamily="Space Grotesk, sans-serif" fontSize="11.2" fontWeight="700" fill="#111111">React 19 SPA</text>
+          <text x="514" y="69" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="8.5" fill="#555550">8 pages · EN/KN/HI</text>
+          <text x="514" y="83" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontSize="8.2" fill="#555550">JSON decision store</text>
+          <text x="514" y="95" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontSize="7.6" fill="#666">Consent demo quotes</text>
+        </g>
+
+        <g>
+          <rect x="451" y="124" width="132" height="68" rx="9" fill="#111111" />
+          <rect x="448" y="121" width="132" height="68" rx="9" fill="#B9F5C9" stroke="#111111" strokeWidth="2.2" />
+          <text x="514" y="144" textAnchor="middle" fontFamily="Space Grotesk, sans-serif" fontSize="11.2" fontWeight="700" fill="#111111">Lyzr + LiveKit</text>
+          <text x="514" y="160" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="8.3" fill="#1F3B27">WebRTC Voice + Chat</text>
+          <text x="514" y="175" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontSize="8" fill="#1F3B27">Live slot extraction</text>
+        </g>
+
+        {/* Bottom Info Bars */}
+        <g>
+          <rect x="20" y="213" width="274" height="32" rx="7" fill="#111111" />
+          <rect x="17" y="211" width="274" height="32" rx="7" fill="#FFFFFF" stroke="#111111" strokeWidth="2" />
+          <text x="154" y="231" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="9.1" fontWeight="700" fill="#111111">79.34% empirical 80% prediction band</text>
+        </g>
+
+        <g>
+          <rect x="309" y="213" width="274" height="32" rx="7" fill="#111111" />
+          <rect x="306" y="211" width="274" height="32" rx="7" fill="#C4A1FF" stroke="#111111" strokeWidth="2" />
+          <text x="443" y="231" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="9.1" fontWeight="700" fill="#111111">14 pytest + 3 Node test suites</text>
         </g>
       </svg>
     );
@@ -99,7 +129,7 @@ export default function ProjectDiagram({ diagramKey, compact = false }) {
         preserveAspectRatio="xMidYMid slice"
         className={heightClass}
         role="img"
-        aria-label="SYNTRA architecture: React clients connect via Nginx to Spring Boot with JWT/RBAC, WebSocket chat, and private mail, backed by Apache Kafka fan-out, Redis presence/unread state, MySQL, and a FastAPI AI triage agent monitored by Prometheus and Grafana."
+        aria-label="SYNTRA architecture: React 19 SPA connects via Nginx (:80) to a single Spring Boot 3.5.7 backend (syntra-api :8080, Java 17) handling admin-only JWT/RBAC, DB-backed internal mail, STOMP/WebSocket chat, and 60s anomaly scheduling. Chat publishes to Kafka 3.8.1 KRaft (syntra.chat) with direct STOMP fallback; Redis 7 holds 45s presence TTLs and unread counters; Python FastAPI syntra-ai (:8000) provides /priority, /summarize, /draft, and /ask with dual rule fallbacks; MySQL 8.4 stores data, and Prometheus v2.55 + Grafana 11.3 monitor delivery."
       >
         <defs>
           <marker
@@ -107,8 +137,8 @@ export default function ProjectDiagram({ diagramKey, compact = false }) {
             viewBox="0 0 10 10"
             refX="8"
             refY="5"
-            markerWidth="6"
-            markerHeight="6"
+            markerWidth="5.5"
+            markerHeight="5.5"
             orient="auto-start-reverse"
           >
             <path d="M0 1L10 5L0 9z" fill="#111111" />
@@ -124,55 +154,92 @@ export default function ProjectDiagram({ diagramKey, compact = false }) {
           <line x1="450" y1="0" x2="450" y2="260" />
         </g>
 
-        {/* Clients */}
+        {/* Left Ingress */}
         <g>
-          <rect x="24" y="84" width="122" height="92" rx="10" fill="#111111" />
-          <rect x="20" y="80" width="122" height="92" rx="10" fill="#FFFFFF" stroke="#111111" strokeWidth="2.5" />
-          <text x="81" y="109" textAnchor="middle" fontFamily="Space Grotesk, sans-serif" fontSize="12.5" fontWeight="700" fill="#111111">React + Nginx</text>
-          <text x="81" y="129" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="10" fill="#555550">WebSocket Chat</text>
-          <text x="81" y="146" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontSize="10.5" fill="#555550">&amp; Private Mail</text>
-          <text x="81" y="162" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="9" fill="#666">Docker self-hosted</text>
+          <rect x="20" y="34" width="114" height="62" rx="9" fill="#111111" />
+          <rect x="17" y="31" width="114" height="62" rx="9" fill="#FFFFFF" stroke="#111111" strokeWidth="2.2" />
+          <text x="74" y="54" textAnchor="middle" fontFamily="Space Grotesk, sans-serif" fontSize="11.5" fontWeight="700" fill="#111111">React 19 SPA</text>
+          <text x="74" y="69" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="8.3" fill="#555550">STOMP / SockJS</text>
+          <text x="74" y="83" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontSize="8.2" fill="#555550">Mail + Chat + AI</text>
         </g>
 
-        <line x1="142" y1="126" x2="178" y2="126" stroke="#111111" strokeWidth="2.5" markerEnd="url(#arrow-sy)" />
+        <line x1="74" y1="93" x2="74" y2="115" stroke="#111111" strokeWidth="2" markerEnd="url(#arrow-sy)" />
 
-        {/* Spring Boot Auth */}
         <g>
-          <rect x="188" y="68" width="142" height="124" rx="12" fill="#111111" />
-          <rect x="184" y="64" width="142" height="124" rx="12" fill="#E7F48C" stroke="#111111" strokeWidth="2.5" />
-          <text x="255" y="92" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="10.5" fontWeight="700" fill="#111111">SPRING BOOT</text>
-          <text x="255" y="116" textAnchor="middle" fontFamily="Space Grotesk, sans-serif" fontSize="13.5" fontWeight="700" fill="#111111">JWT + RBAC</text>
-          <text x="255" y="138" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontSize="10.5" fill="#333330">Room permissions</text>
-          <text x="255" y="155" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="9.5" fill="#333330">MySQL persistence</text>
-          <text x="255" y="173" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="9" fill="#555550">Prom / Grafana</text>
+          <rect x="20" y="121" width="114" height="72" rx="9" fill="#111111" />
+          <rect x="17" y="118" width="114" height="72" rx="9" fill="#E7F48C" stroke="#111111" strokeWidth="2.2" />
+          <text x="74" y="142" textAnchor="middle" fontFamily="Space Grotesk, sans-serif" fontSize="11.5" fontWeight="700" fill="#111111">Nginx Proxy</text>
+          <text x="74" y="157" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="8.6" fontWeight="700" fill="#111111">:80 → :8080</text>
+          <text x="74" y="172" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontSize="8.2" fill="#2F2E2B">/api/* &amp; /ws/*</text>
+          <text x="74" y="183" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontSize="7.6" fill="#444">SPA static dist</text>
         </g>
 
-        <line x1="326" y1="90" x2="372" y2="56" stroke="#111111" strokeWidth="2.5" markerEnd="url(#arrow-sy)" />
-        <line x1="326" y1="126" x2="372" y2="126" stroke="#111111" strokeWidth="2.5" markerEnd="url(#arrow-sy)" />
-        <line x1="326" y1="164" x2="372" y2="196" stroke="#111111" strokeWidth="2.5" markerEnd="url(#arrow-sy)" />
+        <line x1="131" y1="154" x2="156" y2="122" stroke="#111111" strokeWidth="2" markerEnd="url(#arrow-sy)" />
 
-        {/* Kafka */}
+        {/* Center Single Spring Boot Process */}
+        <rect x="162" y="20" width="224" height="178" rx="12" fill="rgba(255,255,255,0.75)" stroke="#111111" strokeWidth="2" strokeDasharray="5 4" />
+        <text x="174" y="36" fontFamily="JetBrains Mono, monospace" fontSize="8.4" fontWeight="700" fill="#111111">syntra-api :8080 (SPRING BOOT 3.5)</text>
+
         <g>
-          <rect x="382" y="26" width="194" height="58" rx="10" fill="#111111" />
-          <rect x="378" y="22" width="194" height="58" rx="10" fill="#C4A1FF" stroke="#111111" strokeWidth="2.5" />
-          <text x="475" y="48" textAnchor="middle" fontFamily="Space Grotesk, sans-serif" fontSize="12.5" fontWeight="700" fill="#111111">Apache Kafka</text>
-          <text x="475" y="66" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="10" fill="#221933">Message fan-out topics</text>
+          <rect x="175" y="45" width="200" height="42" rx="7" fill="#111111" />
+          <rect x="173" y="43" width="200" height="42" rx="7" fill="#C4A1FF" stroke="#111111" strokeWidth="2" />
+          <text x="273" y="61" textAnchor="middle" fontFamily="Space Grotesk, sans-serif" fontSize="10.5" fontWeight="700" fill="#111111">Admin-Only JWT / RBAC</text>
+          <text x="273" y="75" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="8" fill="#221933">BCrypt · HS256 (24h) · ?token=</text>
         </g>
 
-        {/* Redis */}
         <g>
-          <rect x="382" y="101" width="194" height="58" rx="10" fill="#111111" />
-          <rect x="378" y="97" width="194" height="58" rx="10" fill="#B9F5C9" stroke="#111111" strokeWidth="2.5" />
-          <text x="475" y="123" textAnchor="middle" fontFamily="Space Grotesk, sans-serif" fontSize="12.5" fontWeight="700" fill="#111111">Redis Store</text>
-          <text x="475" y="141" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="10" fill="#1F3B27">Presence &amp; unread state</text>
+          <rect x="175" y="96" width="200" height="42" rx="7" fill="#111111" />
+          <rect x="173" y="94" width="200" height="42" rx="7" fill="#FFFFFF" stroke="#111111" strokeWidth="2" />
+          <text x="273" y="112" textAnchor="middle" fontFamily="Space Grotesk, sans-serif" fontSize="10.5" fontWeight="700" fill="#111111">Internal Mail + STOMP Chat</text>
+          <text x="273" y="126" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontSize="8.2" fill="#555550">DB mail (no SMTP) · disk uploads</text>
         </g>
 
-        {/* FastAPI AI Agent */}
         <g>
-          <rect x="382" y="176" width="194" height="58" rx="10" fill="#111111" />
-          <rect x="378" y="172" width="194" height="58" rx="10" fill="#FFFFFF" stroke="#111111" strokeWidth="2.5" />
-          <text x="475" y="198" textAnchor="middle" fontFamily="Space Grotesk, sans-serif" fontSize="12.5" fontWeight="700" fill="#111111">FastAPI AI Agent</text>
-          <text x="475" y="216" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontSize="10.5" fill="#555550">Priority triage &amp; summaries</text>
+          <rect x="175" y="147" width="200" height="42" rx="7" fill="#111111" />
+          <rect x="173" y="145" width="200" height="42" rx="7" fill="#E7F48C" stroke="#111111" strokeWidth="2" />
+          <text x="273" y="163" textAnchor="middle" fontFamily="Space Grotesk, sans-serif" fontSize="10.5" fontWeight="700" fill="#111111">AnomalyScheduler (60s)</text>
+          <text x="273" y="177" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontSize="8.2" fill="#2F2E2B">Rate drop / auth spike incidents</text>
+        </g>
+
+        {/* Arrows Out */}
+        <line x1="386" y1="62" x2="412" y2="54" stroke="#111111" strokeWidth="2" markerEnd="url(#arrow-sy)" />
+        <line x1="386" y1="115" x2="412" y2="115" stroke="#111111" strokeWidth="2" markerEnd="url(#arrow-sy)" />
+        <line x1="386" y1="166" x2="412" y2="174" stroke="#111111" strokeWidth="2" markerEnd="url(#arrow-sy)" />
+
+        {/* Right Companions */}
+        <g>
+          <rect x="421" y="26" width="162" height="54" rx="8" fill="#111111" />
+          <rect x="418" y="23" width="162" height="54" rx="8" fill="#C4A1FF" stroke="#111111" strokeWidth="2" />
+          <text x="499" y="45" textAnchor="middle" fontFamily="Space Grotesk, sans-serif" fontSize="11.2" fontWeight="700" fill="#111111">Kafka 3.8 (KRaft)</text>
+          <text x="499" y="60" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="8" fill="#221933">syntra.chat + STOMP fallback</text>
+          <text x="499" y="71" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontSize="7.5" fill="#221933">No Zookeeper · per-node group</text>
+        </g>
+
+        <g>
+          <rect x="421" y="90" width="162" height="52" rx="8" fill="#111111" />
+          <rect x="418" y="87" width="162" height="52" rx="8" fill="#B9F5C9" stroke="#111111" strokeWidth="2" />
+          <text x="499" y="109" textAnchor="middle" fontFamily="Space Grotesk, sans-serif" fontSize="11.2" fontWeight="700" fill="#111111">Redis 7</text>
+          <text x="499" y="124" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="8" fill="#1F3B27">45s presence TTL · unread</text>
+        </g>
+
+        <g>
+          <rect x="421" y="152" width="162" height="50" rx="8" fill="#111111" />
+          <rect x="418" y="149" width="162" height="50" rx="8" fill="#FFFFFF" stroke="#111111" strokeWidth="2" />
+          <text x="499" y="170" textAnchor="middle" fontFamily="Space Grotesk, sans-serif" fontSize="11" fontWeight="700" fill="#111111">syntra-ai :8000</text>
+          <text x="499" y="185" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="7.8" fill="#555550">FastAPI · 4o-mini / rule fallback</text>
+        </g>
+
+        {/* Bottom Infra Bar */}
+        <g>
+          <rect x="20" y="213" width="274" height="32" rx="7" fill="#111111" />
+          <rect x="17" y="211" width="274" height="32" rx="7" fill="#FFFFFF" stroke="#111111" strokeWidth="2" />
+          <text x="154" y="231" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="9.1" fontWeight="700" fill="#111111">MySQL 8.4 · mail · chat · incidents</text>
+        </g>
+
+        <g>
+          <rect x="309" y="213" width="274" height="32" rx="7" fill="#111111" />
+          <rect x="306" y="211" width="274" height="32" rx="7" fill="#E7F48C" stroke="#111111" strokeWidth="2" />
+          <text x="443" y="231" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="9.1" fontWeight="700" fill="#111111">Prometheus v2.55 + Grafana 11.3</text>
         </g>
       </svg>
     );

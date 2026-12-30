@@ -31,7 +31,7 @@ export const profile = {
     heading: "A little about me",
     paragraphs: [
       "Software Engineer specializing in Java (Spring Boot), Python (FastAPI), and applied Agentic AI—building fault-tolerant microservices, ML pipelines, and real-time voice and data systems.",
-      "I like work grounded in real data and operational reliability: ranking mandis across 37,571+ AGMARKNET records with live Open-Meteo weather, running Kafka/Redis real-time messaging with JWT/RBAC, and turning health-check anomalies into root-cause remediation steps.",
+      "I like work grounded in real data and operational reliability: ranking tomato markets across 37,510+ AGMARKNET records with live Open-Meteo weather, running Kafka/Redis real-time chat and internal mail with JWT/RBAC, and building approval-gated AWS remediation behind isolated Spring Boot microservices.",
     ],
     experience: [
       {
